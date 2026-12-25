@@ -5821,7 +5821,7 @@ function routeInfo(detailsOpen=false,silentRefresh=false){
  const progressText=hasRem?(trip.queue[0].back?'正在返程':`已找到 ${doneStops} / ${totalStops} 站`):(totalStops?`已找到 ${doneStops} / ${totalStops} 站`:'已走完');
  const nextSceneStop=trip.queue.find(l=>!l.back);
  const ticketHat=nextSceneStop?.to?.hat||(hasRem?runnerHat():'')||complete().at(-1)?.to?.hat||chosenHat();
- const heroNum=hasRem?`<span class="ticket-prefix">还要</span><strong>${remMin}</strong><span class="ticket-unit">分钟</span>`:`<span class="ticket-prefix">共走</span><strong>${totalMin}</strong><span class="ticket-unit">分钟</span>`;
+ const heroNum=hasRem?`<span class="ticket-prefix">还要</span><strong>${remMin}</strong><span class="ticket-unit">分钟</span>`:`<span class="ticket-prefix">共用</span><strong>${totalMin}</strong><span class="ticket-unit">分钟</span>`;
  const heroSplit=hasRem
   ?(remStay?`走 ${remWalk} 分钟 + 停 ${remStay} 分钟`:trip.queue[0]?.back?`返程步行 ${remWalk} 分钟`:`走 ${remWalk} 分钟`)
   :(totalStay?`走 ${totalWalk} 分钟 + 停 ${totalStay} 分钟`:`走 ${totalWalk} 分钟`);
@@ -5845,18 +5845,25 @@ function routeInfo(detailsOpen=false,silentRefresh=false){
   const hatBadge=!l.back&&l.to?.hat&&l.to.hat!=='none'&&M.HAT_META[l.to.hat]?`<span class="stop-hat" aria-hidden="true">${M.renderHatBadgeSVG(l.to.hat,'stop-hat-svg')}</span>`:'';
   return `<div class="stop${cls}">${nodeHTML}<div class="stop-body"><strong>${html(l.to.name)}</strong><small>${html(metaText)}</small></div>${hatBadge}</div>`;
  }).join('');
- const targets=[...a.want.map(t=>T.tags[t]).filter(Boolean),...a.avoid.map(t=>T.tags[t]?'避开'+T.tags[t]:'').filter(Boolean),a.slow?'慢走':'',a.shortWalk?'少走点':''].filter(Boolean);
- const covered=a.want.filter(t=>legs.some(l=>!l.back&&l.to.tags.includes(t))).map(t=>T.tags[t]).filter(Boolean);
- const whyParts=[covered.length?'优先匹配'+covered.slice(0,3).join('、')+'相关地点':'',targets.length?'本次想要 '+targets.join(' · '):'',a.roundTrip?'含返程':'',a.slow?'按慢步速估时':''].filter(Boolean);
- const totalLine=totalStat.meters!=null
-  ?`${km(totalStat.meters)} · 约 ${totalMin} 分钟（走 ${totalWalk} + 停 ${totalStay} 分钟）`
-  :`约 ${totalMin} 分钟（走 ${totalWalk} + 停 ${totalStay} 分钟，未载入路段为估算值）`;
- const budgetDetail=`预算 ${trip.budget} 分钟 · 已用 ${pastMin} 分钟 · ${hasRem?'剩余 '+remMin+' 分钟':'已走完'}${over?' · 超时 '+over+' 分钟':margin>0?' · 余 '+margin+' 分钟':''}`;
+ const planned=hasRem?trip.queue:legs;
+ const covered=a.want.filter(t=>planned.some(l=>!l.back&&l.to.tags.includes(t))).map(t=>T.tags[t]).filter(Boolean);
+ const avoid=a.avoid.map(t=>T.tags[t]).filter(Boolean);
+ const whyParts=[
+  covered.length?'优先考虑'+covered.slice(0,3).join('、'):'',
+  avoid.length?'避开'+avoid.join('、'):'',
+  a.shortWalk?'少走路':'',
+  a.slow?'按慢步速估时':'',
+  planned.some(l=>l.back)?'已计入返程':''
+ ].filter(Boolean);
+ const distance=totalStat.meters!=null?km(totalStat.meters)+' · ':'';
+ const totalLine=distance+'约 '+totalMin+' 分钟（走 '+totalWalk+' + 停 '+totalStay+' 分钟）';
+ const budgetDetail=trip.budget+' 分钟 · 已用 '+pastMin+' 分钟 · '+(hasRem?'预计还要 '+remMin+' 分钟':'已走完');
+ const routeSource=allAllowance?'按预设点间距离估算。':anyAllowance?'部分路段按高德步行路线估时，其余按预设点间距离估算。':'按高德步行路线估时。';
  const sourceNote=mode==='demo'
   ?'离线试走使用虚构街区，距离和用时均为示意。'
   :mode==='city'
-   ?'按高德步行路线估时，缺少路线的路段按预设点估算。藏点在路边，无需入店。'
-   :'高德提供步行路线，每段多留 1 分钟。路线可能只有部分路段临水。天气、室内遮蔽、无障碍条件、客流与营业情况请现场确认。';
+   ?routeSource+(trip.caveats?.length?'无需入店。':'藏点在路边，无需入店。')
+   :'高德提供步行路线，每段多留 1 分钟。'+(a.want.includes('water')?'路线可能只有部分路段临水。':'')+(trip.caveats?.length?'无障碍条件和客流请现场确认。':'天气、室内遮蔽、无障碍条件、客流与营业情况请现场确认。');
  const footerCTA=step==='end'?press('close','收好'):press('adjust','调整剩下的路');
  sheet('route','这趟路',`<section class="route-ticket" aria-label="行程用时摘要">
   <div class="ticket-main">
