@@ -1,0 +1,146 @@
+[
+  {
+    "s": "下班了，想在人来人往的地方转转",
+    "tag": "busy"
+  },
+  {
+    "s": "人太多了，我要找一段清静的路",
+    "tag": "quiet",
+    "block": "busy"
+  },
+  {
+    "s": "我只想在树荫底下散步",
+    "tag": "park"
+  },
+  {
+    "s": "今天想喝一杯冰美式",
+    "tag": "coffee"
+  },
+  {
+    "s": "嗦碗苏式面就回去",
+    "tag": "food"
+  },
+  {
+    "s": "来点青团，30 分钟内回去",
+    "tag": "dessert",
+    "block": "",
+    "min": 30,
+    "back": true
+  },
+  {
+    "s": "体力耗光了想找个长椅坐会儿",
+    "tag": "rest"
+  },
+  {
+    "s": "刚吃完饭，只想溜达溜达",
+    "tag": "walk",
+    "block": "food"
+  },
+  {
+    "s": "河边吹风吧，不要咖啡",
+    "tag": "water",
+    "block": "coffee"
+  },
+  {
+    "s": "不再喝拿铁了，来个提拉米苏吧",
+    "tag": "dessert",
+    "block": "coffee"
+  },
+  {
+    "s": "想看夕阳，逛一逛",
+    "tag": "views"
+  },
+  {
+    "s": "脑袋嗡嗡的，想独处一会儿",
+    "tag": "quiet",
+    "block": "busy"
+  },
+  {
+    "s": "别去店里消费，找片草坪",
+    "tag": "park",
+    "block": "dessert"
+  },
+  {
+    "s": "来份生煎，肚子饿了",
+    "tag": "food"
+  },
+  {
+    "s": "有点困，来杯手冲",
+    "tag": "coffee"
+  },
+  {
+    "s": "看看摇橹船，四十分钟内回去",
+    "tag": "water",
+    "block": "",
+    "min": 40,
+    "back": true
+  },
+  {
+    "s": "先不喝咖啡了，我要去看小船",
+    "tag": "water",
+    "block": "coffee"
+  },
+  {
+    "s": "不要甜点，我想去夜市",
+    "tag": "busy",
+    "block": "dessert"
+  },
+  {
+    "s": "不吃蛋糕，喝杯美式，半小时回来",
+    "tag": "coffee",
+    "block": "dessert",
+    "min": 30,
+    "back": true
+  },
+  {
+    "s": "想去逛市集，别安排咖啡",
+    "tag": "busy",
+    "block": "coffee"
+  },
+  {
+    "s": "不去咖啡馆，去河边放空",
+    "tag": "water",
+    "block": "coffee"
+  },
+  {
+    "s": "找家茶馆歇会儿",
+    "tag": "rest"
+  },
+  {
+    "s": "想吃海棠糕，不想绕路",
+    "tag": "dessert"
+  },
+  {
+    "s": "找人少的地方，不吃东西",
+    "tag": "quiet",
+    "block": "food"
+  },
+  {
+    "s": "不想喝咖啡，改成甜点",
+    "tag": "dessert",
+    "block": "coffee"
+  },
+  {
+    "s": "不进店，去公园走走",
+    "tag": "park",
+    "block": "coffee"
+  },
+  {
+    "s": "想找个座，看看小桥",
+    "tag": "rest"
+  },
+  {
+    "s": "有个地方能坐下来就好",
+    "tag": "rest"
+  },
+  {
+    "s": "冷萃喝不下了，换成糕团",
+    "tag": "dessert",
+    "block": "coffee"
+  },
+  {
+    "s": "想找条不挤的小巷",
+    "tag": "quiet",
+    "block": "busy"
+  }
+]
