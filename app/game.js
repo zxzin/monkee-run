@@ -29,174 +29,34 @@ const ib=(act,k,label)=>btn(act,icon(k),'ic',label);
 const word=A.wordmark;
 const press=(act,txt)=>btn(act,txt,'primary');
 const pad=n=>String(n).padStart(2,'0');
-let svgUidSeq=0;
-const svgUid=p=>`${p}_${++svgUidSeq}`;
-const defaultCapSVG=()=>`<g data-hat-style="cap"><path d="M67 39H88L97 45Q95 48 88 48H65Z" fill="#eda83e" stroke="#23192e" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 43V33Q23 19 43 19H59Q77 22 77 41L73 46H25Z" fill="#ffd358" stroke="#23192e" stroke-width="1.8" stroke-linejoin="round"/><path d="M51 19H59Q77 22 77 41H65Q65 23 51 19Z" fill="#eda83e"/><rect x="23" y="41" width="52" height="6" rx="2" fill="#ffd358" stroke="#23192e" stroke-width="1.6"/></g>`;
-function monkeeHatLayer(hatId,prefix){
- return hatId&&hatId!=='none'&&M.HAT_META[hatId]?M.renderHatInnerSVG(hatId,svgUid(prefix+'_'+hatId)):defaultCapSVG();
+const ticketScene=()=>`<div class="ticket-art" aria-hidden="true" inert>
+ <svg viewBox="0 0 168 148" preserveAspectRatio="none">
+  <circle cx="99" cy="87" r="58" fill="#ffe893"/>
+  <circle cx="99" cy="87" r="48" fill="#ffdc53"/>
+  <path fill="#fff5d7" d="M22 72h58c-7-7-13-7-17-7q-18-16-27 0-9 0-14 7m95-27h43q-4-5-10-4-11-12-20 0-7-1-13 4"/>
+  <path d="M0 147Q68 116 97 126Q133 132 168 112V148Z" fill="#f0bd70"/>
+  <path d="M13 148Q103 131 168 139V148Z" fill="#ffaa61"/>
+  ${A.tree(163,136,.36,1)}${A.tree(28,141,.37,0)}
+  <ellipse cx="96" cy="132" rx="34" ry="4.5" fill="#8c412d" opacity=".29"/>
+ </svg>
+ <monkee-character static passive tabindex="-1" color="#b89cff" expression="wink" follow="none"></monkee-character>
+</div>`;
+const VIBE_CARDS=[['water','沿河吹风'],['quiet','图个清静'],['busy','凑个热闹'],['dessert','吃点甜的']];
+const PACE_CARDS=[['near','近一点'],['far','多逛逛']];
+function prefCard(act,key,title,picked){
+ const near=key==='near';
+ const buddy=near||key==='far'?`<span class="pace-actor"><monkee-character static passive tabindex="-1" color="#b89cff" state="idle" expression="${near?'smile':'neutral'}" follow="none"></monkee-character></span>`:'';
+ return `<button type="button" data-act="${act}:${key}" class="pref-card pref-${key}${picked?' picked':''}" aria-pressed="${picked}">
+  <span class="pref-art" aria-hidden="true" inert>${window.MonkeePostcards.landscape(key)}${buddy}</span>
+  <strong>${title}</strong><span class="pref-check" aria-hidden="true">${icon('ok')}</span>
+ </button>`;
 }
-function launchMonkeeSVG(hatId){
- const u=svgUid('lm');
- return `<svg class="peek-monkee" viewBox="0 -6 108 74" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <defs><clipPath id="${u}_c"><rect x="2" y="-6" width="104" height="68" rx="14"/></clipPath></defs>
-  <rect x="4" y="6" width="100" height="56" rx="14" fill="#fff4d6" stroke="#23192e" stroke-width="1.6"/>
-  <path d="M12 46l18-8 18 7 22-9 24 8" fill="none" stroke="#e5cfa0" stroke-width="2" stroke-linecap="round"/>
-  <path d="M16 53c14-6 26 2 41-5s23 1 35-4" fill="none" stroke="#6aa9fb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5" opacity=".75"/>
-  <g clip-path="url(#${u}_c)">
-   <path d="M74 58c13 2 21-7 18-16-2-6-9-6-10 0" fill="none" stroke="#23192e" stroke-width="8.2" stroke-linecap="round"/>
-   <path d="M74 58c13 2 21-7 18-16-2-6-9-6-10 0" fill="none" stroke="#b89cff" stroke-width="5.2" stroke-linecap="round"/>
-   <g transform="translate(0 4) rotate(-5 50 52)">
-    <circle cx="28" cy="45" r="8.2" fill="none" stroke="#23192e" stroke-width="6.4"/>
-    <circle cx="28" cy="45" r="8.2" fill="none" stroke="#b89cff" stroke-width="3.6"/>
-    <circle cx="72" cy="45" r="8.2" fill="none" stroke="#23192e" stroke-width="6.4"/>
-    <circle cx="72" cy="45" r="8.2" fill="none" stroke="#b89cff" stroke-width="3.6"/>
-    <ellipse cx="50" cy="51" rx="21.5" ry="22" fill="#b89cff" stroke="#23192e" stroke-width="1.8"/>
-    <ellipse cx="38.5" cy="54.5" rx="3.4" ry="1.8" fill="#ff98a0" opacity=".68"/>
-    <ellipse cx="61.5" cy="54.5" rx="3.4" ry="1.8" fill="#ff98a0" opacity=".68"/>
-    <rect x="41.4" y="42.5" width="4.8" height="10.2" rx="2.4" fill="#181421"/>
-    <rect x="53.8" y="42.5" width="4.8" height="10.2" rx="2.4" fill="#181421"/>
-    <g transform="translate(16 0) scale(.68)">${monkeeHatLayer(hatId,'lh')}</g>
-   </g>
-  </g>
-  <path d="M4 48a14 14 0 0 0 14 14h72a14 14 0 0 0 14-14" fill="none" stroke="#23192e" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M16 14q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6Z" fill="#ffcf33" stroke="#23192e" stroke-width="1"/>
-  <path d="M90 12l4-4m2 8l5-1" stroke="#23192e" stroke-width="1.8" stroke-linecap="round"/>
- </svg>`;
+function choices(prefix,draft){
+ const grid=(category,cards)=>cards.map(([key,label])=>prefCard(prefix+category,key,label,draft[category.toLowerCase()]===key)).join('');
+ return `<div role="group" aria-labelledby="dialog-title" class="pref-grid">${grid('Vibe',VIBE_CARDS)}</div>
+  <h3 id="pace-question">想走多远？</h3>
+  <div role="group" aria-labelledby="pace-question" class="pref-grid pref-pace">${grid('Pace',PACE_CARDS)}</div>`;
 }
-function ticketMonkeeSVG(hatId){
- const u=svgUid('tm');
- return `<svg class="ticket-monkee" viewBox="0 -8 112 94" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <defs><clipPath id="${u}_c"><rect x="0" y="-8" width="112" height="94"/></clipPath></defs>
-  <g clip-path="url(#${u}_c)">
-   <path d="M16 18q2 6 8 7q-6 1-8 7q-2-6-8-7q6-1 8-7Z" fill="#ffcf33" stroke="#23192e" stroke-width="1.1"/>
-   <path d="M97 22q1.2 4 5 4.8q-3.8.8-5 4.8q-1.2-4-5-4.8q3.8-.8 5-4.8Z" fill="#b89cff" stroke="#23192e" stroke-width="1"/>
-   <path d="M19 42l-7-3m6 10l-7 1" stroke="#23192e" stroke-width="2" stroke-linecap="round"/>
-   <path d="M84 74c15 2 22-9 18-19-2.5-6.5-10-6-10.5.5" fill="none" stroke="#23192e" stroke-width="8.8" stroke-linecap="round"/>
-   <path d="M84 74c15 2 22-9 18-19-2.5-6.5-10-6-10.5.5" fill="none" stroke="#b89cff" stroke-width="5.6" stroke-linecap="round"/>
-   <g transform="translate(2 4) rotate(-6 58 64)">
-    <circle cx="33" cy="59" r="9.4" fill="none" stroke="#23192e" stroke-width="7"/>
-    <circle cx="33" cy="59" r="9.4" fill="none" stroke="#b89cff" stroke-width="4"/>
-    <circle cx="83" cy="59" r="9.4" fill="none" stroke="#23192e" stroke-width="7"/>
-    <circle cx="83" cy="59" r="9.4" fill="none" stroke="#b89cff" stroke-width="4"/>
-    <ellipse cx="58" cy="66" rx="24.5" ry="25" fill="#b89cff" stroke="#23192e" stroke-width="2"/>
-    <ellipse cx="44" cy="69" rx="3.8" ry="2" fill="#ff949d" opacity=".7"/>
-    <ellipse cx="69" cy="69" rx="3.8" ry="2" fill="#ff949d" opacity=".7"/>
-    <rect x="46.5" y="55" width="5.4" height="12" rx="2.7" fill="#181421"/>
-    <rect x="60.5" y="55" width="5.4" height="12" rx="2.7" fill="#181421"/>
-    <g transform="translate(18 6) scale(.8)">${monkeeHatLayer(hatId,'th')}</g>
-   </g>
-  </g>
- </svg>`;
-}
-function prefArtSVG(key){
- const u=svgUid('pa_'+key);
- const frame=(bg,inner)=>`<svg class="pref-svg" viewBox="0 0 68 54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${u}"><rect x="2" y="2" width="64" height="50" rx="11"/></clipPath></defs><rect x="2" y="2" width="64" height="50" rx="11" fill="${bg}"/><g clip-path="url(#${u})">${inner}</g><rect x="2" y="2" width="64" height="50" rx="11" fill="none" stroke="#23192e" stroke-width="1.5"/></svg>`;
- switch(key){
- case 'water':
-  return frame('#f7f2df',`
-   <path d="M2 27c10-4 20 3 32-1s21-4 32 1v25H2Z" fill="#529ef8"/>
-   <path d="M8 29q14-18 30 0v6h-7q-8-9-16 0H8Z" fill="#fff1c9" stroke="#23192e" stroke-width="1.6" stroke-linejoin="round"/>
-   <path d="M11 26q12-13 24 0" fill="none" stroke="#6f5d78" stroke-width="1.3" stroke-linecap="round"/>
-   <g transform="translate(46 33) rotate(5)">
-    <path d="M-12 0c4 5 18 5 23 0q-11 1-23 0Z" fill="#23192e"/>
-    <path d="M-6 0q2-7 8-7h5q-3 2-3 7Z" fill="#ffdf40" stroke="#23192e" stroke-width="1.3" stroke-linejoin="round"/>
-   </g>
-   <path d="M9 40c5 0 6-3 11-3s6 3 11 3 6-3 11-3 6 3 11 3" fill="none" stroke="#d5f0ff" stroke-width="2" stroke-linecap="round"/>
-   <path d="M17 46c4 0 5-2 9-2s5 2 9 2 5-2 9-2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-   <path d="M51 12q4 4 10 3q-4 5-10 3Z" fill="#32b87e" stroke="#23192e" stroke-width="1.2"/>
-   <path d="M56 8q2 4 8 5" fill="none" stroke="#23192e" stroke-width="1.2" stroke-linecap="round"/>`);
- case 'quiet':
-  return frame('#fff4d8',`
-   <path d="M37 21h29v31H37Z" fill="#fffdf6" stroke="#23192e" stroke-width="1.5"/>
-   <path d="M33 22l7-8h26v8Z" fill="#585470" stroke="#23192e" stroke-width="1.5" stroke-linejoin="round"/>
-   <circle cx="52" cy="36" r="7.5" fill="#dff0dc" stroke="#23192e" stroke-width="1.5"/>
-   <path d="M46 36h12M52 29v14" stroke="#6a657d" stroke-width="1.2"/>
-   <ellipse cx="24" cy="46" rx="14" ry="3.6" fill="#23192e" opacity=".14"/>
-   <path d="M22 46l1-18h4l1 18Z" fill="#3c2a3f" stroke="#23192e" stroke-width="1.3"/>
-   <path d="M24 34c-11 2-17-5-15-13 0-4 2-7 5-9 0-9 7-14 13-14 8 0 13 6 13 15 6 7 1 20-16 21Z" fill="#268654" stroke="#23192e" stroke-width="1.6" stroke-linejoin="round"/>
-   <path d="M11 25c-3-3-1-11 4-14 0-8 6-12 11-12 5 0 8 4 7 11-1 6-5 12-10 15q-6 3-12 0Z" fill="#8fd84c"/>
-   <path d="M24 36V19m0 9l6-6m-6 2l-6-5" fill="none" stroke="#23192e" stroke-width="1.6" stroke-linecap="round"/>
-   <path d="M8 10q5-3 10 0m-7 4q4-2 8 0" fill="none" stroke="#539e7a" stroke-width="1.4" stroke-linecap="round"/>`);
- case 'busy':
-  return frame('#efe9ff',`
-   <rect x="13" y="20" width="42" height="32" rx="2" fill="#ffedc8" stroke="#23192e" stroke-width="1.6"/>
-   <rect x="20" y="33" width="28" height="15" rx="2" fill="#ffd257" stroke="#23192e" stroke-width="1.5"/>
-   <path d="M29 33v15m10-15v15M20 40h28" stroke="#6c493f" stroke-width="1.3"/>
-   <path d="M9 21l5-10h40l5 10Z" fill="#524d6a" stroke="#23192e" stroke-width="1.6" stroke-linejoin="round"/>
-   <path d="M11 21h46l3 7H8Z" fill="#ea553b" stroke="#23192e" stroke-width="1.5" stroke-linejoin="round"/>
-   <path d="M18 21l-1 7m11-7v7m11-7v7m11-7l1 7" stroke="#fff6dc" stroke-width="3.6"/>
-   <path d="M11 21h46l3 7H8Z" fill="none" stroke="#23192e" stroke-width="1.4" stroke-linejoin="round"/>
-   <g transform="translate(14 33)"><path d="M0-5v3" stroke="#23192e" stroke-width="1.4"/><ellipse rx="4.6" ry="5.6" fill="#f65740" stroke="#23192e" stroke-width="1.4"/><ellipse rx="1.8" ry="4.4" fill="#ffbe4a"/><path d="M0 6v4" stroke="#f6b93b" stroke-width="1.6" stroke-linecap="round"/></g>
-   <g transform="translate(54 33)"><path d="M0-5v3" stroke="#23192e" stroke-width="1.4"/><ellipse rx="4.6" ry="5.6" fill="#f65740" stroke="#23192e" stroke-width="1.4"/><ellipse rx="1.8" ry="4.4" fill="#ffbe4a"/><path d="M0 6v4" stroke="#f6b93b" stroke-width="1.6" stroke-linecap="round"/></g>
-   <path d="M31 7q-2-3 1-5m6 5q-2-3 1-5" fill="none" stroke="#b89cff" stroke-width="1.6" stroke-linecap="round"/>`);
- case 'dessert':
-  return frame('#fff2e4',`
-   <ellipse cx="34" cy="45.5" rx="22" ry="4.5" fill="#f5c4cf" stroke="#23192e" stroke-width="1.5"/>
-   <path d="M18 26v17q16 5 32 0V26Z" fill="#f6ca7e" stroke="#23192e" stroke-width="1.6" stroke-linejoin="round"/>
-   <path d="M18.8 34.5q15.2 4 30.4 0v3.2q-15.2 4-30.4 0Z" fill="#e64a67"/>
-   <path d="M17 26c0-5 34-5 34 0 1 3-2 6-5 4-2-2-3 4-7 3-3-1-4-4-7-3-3 1-4 4-8 3-3-1-4-4-6-2-2 1-2-2-1-5Z" fill="#ffffff" stroke="#23192e" stroke-width="1.5" stroke-linejoin="round"/>
-   <path d="M27 21c-4-1-5-4-1-5 3 0 5 2 5 5Zm14 0c4-1 5-4 1-5-3 0-5 2-5 5Z" fill="#46a868" stroke="#23192e" stroke-width="1.2"/>
-   <path d="M34 9c5 0 8 4 6 10-1 4-4 5-6 5s-5-1-6-5c-2-6 1-10 6-10Z" fill="#e83b56" stroke="#23192e" stroke-width="1.5"/>
-   <circle cx="32" cy="15" r=".9" fill="#ffe18c"/><circle cx="36" cy="16.5" r=".9" fill="#ffe18c"/><circle cx="33.5" cy="19.2" r=".9" fill="#ffe18c"/>
-   <path d="M54 12q1 3 4 4q-3 1-4 4q-1-3-4-4q3-1 4-4Z" fill="#ffcf33"/>`);
- case 'near':
-  return frame('#fff3cf',`
-   <path d="M2 39q24-6 64-1v14H2Z" fill="#a5da86"/>
-   <path d="M2 39q24-6 64-1" fill="none" stroke="#23192e" stroke-width="1.4"/>
-   <path d="M28 44c8-2 14-1 22-3" fill="none" stroke="#165ff4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6.5"/>
-   <g transform="translate(52 36)">
-    <path d="M0 4v-9" stroke="#23192e" stroke-width="2" stroke-linecap="round"/>
-    <path d="M0-17c-5 0-8 4-8 8 0 5 8 11 8 11s8-6 8-11c0-4-3-8-8-8Z" fill="#236bff" stroke="#23192e" stroke-width="1.5"/>
-    <circle cy="-9" r="3" fill="#fff"/>
-   </g>
-   <g transform="translate(22 29)">
-    <path d="M9 8c6 1 9-4 7-8-1-3-5-2-5 1" fill="none" stroke="#23192e" stroke-width="4.4" stroke-linecap="round"/>
-    <path d="M9 8c6 1 9-4 7-8-1-3-5-2-5 1" fill="none" stroke="#b89cff" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="-10" cy="-3" r="3.8" fill="none" stroke="#23192e" stroke-width="3.2"/><circle cx="-10" cy="-3" r="3.8" fill="none" stroke="#b89cff" stroke-width="1.6"/>
-    <circle cx="10" cy="-3" r="3.8" fill="none" stroke="#23192e" stroke-width="3.2"/><circle cx="10" cy="-3" r="3.8" fill="none" stroke="#b89cff" stroke-width="1.6"/>
-    <ellipse cx="0" cy="0" rx="10" ry="10.2" fill="#b89cff" stroke="#23192e" stroke-width="1.6"/>
-    <path d="M-5.5 0q2-2.6 4 0m3 0q2-2.6 4 0" fill="none" stroke="#181421" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M-8-8q8-6 16 0l4 2h-20Z" fill="#ffd358" stroke="#23192e" stroke-width="1.4" stroke-linejoin="round"/>
-   </g>
-   <path d="M10 11q4-2 7 0" fill="none" stroke="#60a875" stroke-width="1.4" stroke-linecap="round"/>`);
- case 'far':
-  return frame('#ece5ff',`
-   <path d="M2 37q20-10 64-6v21H2Z" fill="#f7ebd0"/>
-   <path d="M2 37q20-10 64-6" fill="none" stroke="#23192e" stroke-width="1.4"/>
-   <g transform="translate(52 31) scale(.56)">
-    <path d="M0-30v9" stroke="#23192e" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M-11-12h22l-2 12H-9Z" fill="#db5b39" stroke="#23192e" stroke-width="2"/>
-    <path d="M-17-12q17-8 34 0q-17 4-34 0Z" fill="#585470" stroke="#23192e" stroke-width="2"/>
-    <path d="M-8-21h16l-1 9H-7Z" fill="#fbdbc0" stroke="#23192e" stroke-width="2"/>
-    <path d="M-13-21q13-7 26 0q-13 4-26 0Z" fill="#585470" stroke="#23192e" stroke-width="2"/>
-   </g>
-   <circle cx="60" cy="29" r="5" fill="#33bf86" stroke="#23192e" stroke-width="1.3"/>
-   <path d="M14 47c14-1 10-8 25-8s12-6 19-6" fill="none" stroke="#165ff4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4.5"/>
-   <path d="M6 19h8M4 25h9" stroke="#f2b21b" stroke-width="2" stroke-linecap="round"/>
-   <g transform="translate(27 28) rotate(13)">
-    <path d="M-10 4c-7 2-11-3-9-8 1-3 5-2 5 1" fill="none" stroke="#23192e" stroke-width="4.4" stroke-linecap="round"/>
-    <path d="M-10 4c-7 2-11-3-9-8 1-3 5-2 5 1" fill="none" stroke="#b89cff" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="-10" cy="-3" r="3.8" fill="none" stroke="#23192e" stroke-width="3.2"/><circle cx="-10" cy="-3" r="3.8" fill="none" stroke="#b89cff" stroke-width="1.6"/>
-    <circle cx="10" cy="-3" r="3.8" fill="none" stroke="#23192e" stroke-width="3.2"/><circle cx="10" cy="-3" r="3.8" fill="none" stroke="#b89cff" stroke-width="1.6"/>
-    <ellipse cx="0" cy="0" rx="10" ry="10.2" fill="#b89cff" stroke="#23192e" stroke-width="1.6"/>
-    <rect x="-1.5" y="-3.6" width="2.5" height="5.2" rx="1.2" fill="#181421"/>
-    <rect x="3.5" y="-3.6" width="2.5" height="5.2" rx="1.2" fill="#181421"/>
-    <path d="M-8-8q8-6 16 0l5 1.5h-21Z" fill="#ffd358" stroke="#23192e" stroke-width="1.4" stroke-linejoin="round"/>
-   </g>`);
- default:return '';
- }
-}
-const VIBE_CARDS=[
- ['water','水边','沿河吹风'],
- ['quiet','清静','避开人潮'],
- ['busy','烟火气','逛街看店'],
- ['dessert','甜点','找口甜的']
-];
-const PACE_CARDS=[
- ['near','近一点','轻松走几步'],
- ['far','多逛逛','多看几条街']
-];
-const prefCard=(act,key,title,hint,picked)=>`<button type="button" data-act="${act}:${key}" class="pref-card${picked?' picked':''}" aria-pressed="${picked?'true':'false'}"><span class="pref-art" aria-hidden="true">${prefArtSVG(key)}</span><span class="pref-meta"><strong>${title}</strong><small>${hint}</small></span><span class="pref-check" aria-hidden="true">${icon('ok')}</span></button>`;
 const hats=Object.keys(M.HAT_META).filter(k=>k!=='none');
 let owned=[],wear='',storeOK=true,exporting=false;
 try{
@@ -204,7 +64,9 @@ try{
  owned=hats.filter(h=>bag.owned?.includes(h));wear=owned.includes(bag.wear)?bag.wear:'';
 }catch{storeOK=false}
 const history=P.createMemoryHistory();
+const PROFILE_STORE_FAIL_MSG='偏好未保存，仅本次有效';
 let profile=null,profileStoreOK=true,profileSaved=false,draftProfile={vibe:'any',pace:'any'},launchDraft=null;
+const hasPrefChoice=(p=profile)=>Boolean(p&&(p.vibe!=='any'||p.pace!=='any'));
 function loadProfile(){
  let raw;
  try{raw=localStorage.getItem(P.PROFILE_KEY)}catch{profileStoreOK=false;return}
@@ -220,15 +82,19 @@ function persistProfile(next){
  try{localStorage.setItem(P.PROFILE_KEY,raw);profileStoreOK=true;return true}
  catch{profileStoreOK=false;return false}
 }
-function saveProfileChoice(){
- const next=P.normalizeProfile({v:1,vibe:draftProfile.vibe,pace:draftProfile.pace,recent:profile?.recent||[]});
- if(!next)return;
+function rememberProfile(next){
  profile=next;
  const wrote=persistProfile(next);
  profileSaved=wrote;
+ return wrote;
+}
+function saveProfileChoice(){
+ const next=P.normalizeProfile({v:1,vibe:draftProfile.vibe,pace:draftProfile.pace,recent:profile?.recent||[]});
+ if(!next)return;
+ const wrote=rememberProfile(next);
  dismiss();
  if(step==='home')homeView();
- notice(wrote?(next.vibe==='any'&&next.pace==='any'?'已保存：随缘出发':'已记在这台设备'):'本机存储不可用，本次打开有效');
+ notice(wrote?(next.vibe==='any'&&next.pace==='any'?'下次随缘出发':'已记在这台设备'):PROFILE_STORE_FAIL_MSG);
 }
 function forgetProfile(){
  profile=null;profileSaved=false;draftProfile={vibe:'any',pace:'any'};launchDraft=null;
@@ -309,7 +175,7 @@ function sheet(type,title,body,{keepFocus=false}={}){
 }
 function dismiss(){lookupReq?.abort();lookupReq=null;launchDraft=null;menu='';delete box.dataset.sheet;if(box.open)box.close();if(box.querySelector('#notice'))document.body.append($('#notice'))}
 box.addEventListener('click',e=>{if(e.target!==box||(e.detail===0&&e.clientX===0&&e.clientY===0))return;const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()});
-box.addEventListener('cancel',()=>{lookupReq?.abort();lookupReq=null;launchDraft=null;menu='';delete box.dataset.sheet});
+box.addEventListener('cancel',()=>{lookupReq?.abort();lookupReq=null;launchDraft=null;menu='';delete box.dataset.sheet;if(box.querySelector('#notice'))document.body.append($('#notice'))});
 function suit(hat,action){
  const pal=$('#pal');if(!pal)return;
  if(hat)M.applyCustomHat(pal,hat);
@@ -333,37 +199,49 @@ function field(value='',placeholder='比如，沿河散步半小时…',label='�
  const tools=`<div class="entry-tools">${btn('duration',icon('clock')+'时间')+btn('choose',icon('pin')+(custom.length?custom.length+' 站':'地点'))}${submit}</div>`;
  return `<form class="entry" id="${id}Form">${initial&&selected?btn('choose',html(selected)+icon('tune'),'saved'):''}${input}${initial?tools:submit}</form>`;
 }
+function prefBadgeAriaLabel(){
+ if(!hasPrefChoice())return '聊聊出门偏好';
+ return profileSaved?'修改已记住的出门偏好':'修改本次出门偏好';
+}
 function homeView(reset=false){
  if(reset){trip=null;wording='';custom=[];deferred=null;launchDraft=null;clearSession();}
- const hasPref=Boolean(profile&&(profile.vibe!=='any'||profile.pace!=='any'));
+ const hasPref=hasPrefChoice();
  screen('home',`<div class="welcome">
  <div class="hero"><div class="atlas">${A.mapHero()}<div class="jumper">${mon('idle')}</div></div></div>
  <div class="control"><h1>今天想<span>怎么逛？</span></h1>
  <nav aria-label="快捷玩法">${btn('sample:0',icon('wave')+'吹吹风')+btn('sample:1',icon('cake')+'吃点甜的')+btn('random',icon('dice')+'随便逛逛')}</nav>
  ${field(wording)}
  </div></div>
- <footer>${isJudge?btn('live',icon('map')+'<span>'+html(origin.name)+' · 换起点</span>','foot-origin','搜索其他公共起点'):btn('mode',icon('map')+'<span>'+(mode==='demo'?'青桥水巷 · 离线试走':html(origin.name)+'出发')+'</span>','foot-origin')}<div class="foot-actions">${btn('profile',(hasPref?'<i class="pref-dot" aria-hidden="true"></i>':icon('spark'))+'认识我','foot-pref'+(hasPref?' active':''),hasPref?'修改已记住的出门偏好':'聊聊出门偏好')}${btn('how',icon('help')+'怎么玩')}</div></footer>`);
+ <footer>${isJudge?btn('live',icon('map')+'<span>'+html(origin.name)+' · 换起点</span>','foot-origin','搜索其他公共起点'):btn('mode',icon('map')+'<span>'+(mode==='demo'?'青桥水巷 · 离线试走':html(origin.name)+'出发')+'</span>','foot-origin')}<div class="foot-actions">${btn('profile',(hasPref?'<i class="pref-dot" aria-hidden="true"></i>':icon('spark'))+'认识我','foot-pref'+(hasPref?' active':''),prefBadgeAriaLabel())}${btn('how',icon('help')+'怎么玩')}</div></footer>`);
  suit(chosenHat());
 }
 function syncHomePrefBadge(){
  const el=root.querySelector('.foot-pref');
  if(!el)return;
- const hasPref=Boolean(profile&&(profile.vibe!=='any'||profile.pace!=='any'));
+ const hasPref=hasPrefChoice();
  el.classList.toggle('active',hasPref);
- el.setAttribute('aria-label',hasPref?'修改已记住的出门偏好':'聊聊出门偏好');
+ el.setAttribute('aria-label',prefBadgeAriaLabel());
  el.innerHTML=(hasPref?'<i class="pref-dot" aria-hidden="true"></i>':icon('spark'))+'认识我';
 }
+function launchSkipLabel(saved=profile,persisted=profileSaved){
+ if(!hasPrefChoice(saved))return '跳过，直接出发';
+ return persisted?'沿用偏好，直接出发':'沿用上次选择，直接出发';
+}
 function syncPrefUI(vibeAct,paceAct,state){
- box.querySelectorAll(`[data-act^="${vibeAct}:"]`).forEach(el=>{
-  const on=state.vibe===el.dataset.act.split(':')[1];
-  el.classList.toggle('picked',on);
-  el.setAttribute('aria-pressed',on?'true':'false');
- });
- box.querySelectorAll(`[data-act^="${paceAct}:"]`).forEach(el=>{
-  const on=state.pace===el.dataset.act.split(':')[1];
-  el.classList.toggle('picked',on);
-  el.setAttribute('aria-pressed',on?'true':'false');
- });
+ for(const [act,val] of [[vibeAct,state.vibe],[paceAct,state.pace]]){
+  box.querySelectorAll(`[data-act^="${act}:"]`).forEach(el=>{
+   const on=val===el.dataset.act.split(':')[1];
+   el.classList.toggle('picked',on);
+   el.setAttribute('aria-pressed',on?'true':'false');
+  });
+ }
+}
+function togglePrefChoice(state,field,arg,vibeAct,paceAct){
+ const list=field==='vibe'?P.VIBES:P.PACES;
+ if(!state||!list.includes(arg)||arg==='any')return false;
+ state[field]=state[field]===arg?'any':arg;
+ syncPrefUI(vibeAct,paceAct,state);
+ return true;
 }
 function openLaunchCard(){
  if(busy||step!=='home')return;
@@ -372,13 +250,13 @@ function openLaunchCard(){
 }
 function launchPanel(){
  if(!launchDraft)return;
- const hasInput=Boolean(wording.trim()||custom.length);
- const note=hasInput?'先按你说的走，这两项随你选。':'不选也行，我来带路。';
- sheet('launch','出发前，选一选',`<div class="launch-lead">${launchMonkeeSVG(chosenHat())}<div class="launch-copy"><p class="launch-kicker">我该往哪儿跑？</p><p class="launch-hint">${note}</p></div></div>
- <div class="pref-group"><div class="pref-head"><p class="pref-label">想看什么？</p><span class="pref-opt">可选</span></div><div class="pref-grid">${VIBE_CARDS.map(([k,t,h])=>prefCard('launchVibe',k,t,h,launchDraft.vibe===k)).join('')}</div></div>
- <div class="pref-group"><div class="pref-head"><p class="pref-label">想走多远？</p><span class="pref-opt">可选</span></div><div class="pref-grid pref-pace">${PACE_CARDS.map(([k,t,h])=>prefCard('launchPace',k,t,h,launchDraft.pace===k)).join('')}</div></div>
- <label class="remember-row"><input type="checkbox" class="remember-input" data-role="launchRemember"${launchDraft.remember?' checked':''}><span class="remember-box" aria-hidden="true">${icon('ok')}</span><span class="remember-copy"><strong>记住我的选择</strong><small>${profileStoreOK?'下次可以在「认识我」里改':'本次打开有效'}</small></span></label>
- <div class="launch-actions">${press('launchGo','跟上 Monkee')}${btn('launchSkip','跳过，直接出发','launch-skip')}</div>`);
+ sheet('launch','想怎么逛？',`${choices('launch',launchDraft)}
+ <label class="remember-row">
+  <span>${profileStoreOK?'记住我的选择':'仅这次记住'}</span>
+  <input type="checkbox" role="switch" class="remember-input" data-role="launchRemember"${launchDraft.remember?' checked':''}>
+  <span class="remember-box" aria-hidden="true"></span>
+ </label>
+ <div class="launch-actions">${press('launchGo','跟上 Monkee')}${btn('launchSkip',launchSkipLabel(),'launch-skip')}</div>`);
 }
 function confirmLaunch(){
  if(busy)return;
@@ -388,12 +266,13 @@ function confirmLaunch(){
  launchDraft=null;
  if(!draft){go(wording);return}
  const chosen=P.normalizeProfile({v:1,vibe:draft.vibe,pace:draft.pace,recent:remember?(profile?.recent||[]):[]});
+ let storeFailed=false;
  if(remember&&chosen){
-  profile=chosen;
-  profileSaved=persistProfile(chosen);
+  storeFailed=!rememberProfile(chosen);
   syncHomePrefBadge();
  }
- go(wording,{tripPref:chosen});
+ const departure=go(wording,{tripPref:chosen});
+ if(storeFailed)departure.then(()=>notice(PROFILE_STORE_FAIL_MSG));
 }
 function skipLaunch(){
  if(busy)return;
@@ -402,13 +281,10 @@ function skipLaunch(){
 }
 function profilePanel(resetDraft=false){
  if(resetDraft)draftProfile={vibe:profile?.vibe||'any',pace:profile?.pace||'any'};
- const anyBtn=(act,cur)=>`<button type="button" data-act="${act}:any" class="pref-any${cur==='any'?' picked':''}" aria-pressed="${cur==='any'?'true':'false'}">随缘</button>`;
- sheet('profile','认识一下',`<div class="launch-lead">${launchMonkeeSVG(chosenHat())}<div class="launch-copy"><p class="launch-kicker">下次还这么逛？</p><p class="launch-hint">今天改主意了，还是听你的。</p></div></div>
- <div class="pref-group"><div class="pref-head"><p class="pref-label">想看什么？</p>${anyBtn('prefVibe',draftProfile.vibe)}</div><div class="pref-grid">${VIBE_CARDS.map(([k,t,h])=>prefCard('prefVibe',k,t,h,draftProfile.vibe===k)).join('')}</div></div>
- <div class="pref-group"><div class="pref-head"><p class="pref-label">想走多远？</p>${anyBtn('prefPace',draftProfile.pace)}</div><div class="pref-grid pref-pace">${PACE_CARDS.map(([k,t,h])=>prefCard('prefPace',k,t,h,draftProfile.pace===k)).join('')}</div></div>
- <p class="sub pref-note">${profileStoreOK?(isJudge?'只在这台设备记住喜好，不发给服务器。':'只在这台设备记住喜好和最近 6 个预设藏点，不发给模型。'):'当前未开启本机存储，所选喜好仅这次打开有效。'}</p>
- ${press('saveProfile',profileStoreOK?'记在这台设备':'这次用一下')}
- <div class="pref-links">${btn('close','跳过','textline')}${profile?btn('forgetProfile','一键忘记','textline danger-link'):''}</div>`);
+ sheet('profile','平时喜欢怎么逛？',`${choices('pref',draftProfile)}
+  <p class="pref-note">${profileStoreOK?(isJudge?'只在这台设备上记住偏好。':'只在本机记住偏好和最近 6 个预设藏点。'):'本机存储不可用，本次打开有效。'}</p>
+  ${press('saveProfile',profileStoreOK?'记住我的选择':'这次用一下')}
+  <div class="pref-links">${btn('close','取消','textline')}${profile?btn('forgetProfile','一键忘记','textline danger-link'):''}</div>`);
 }
 function durationPanel(change=false){
  const title=change?'给剩下的路留多久？':'今天想逛多久？';
@@ -979,14 +855,14 @@ function routeInfo(detailsOpen=false,silentRefresh=false){
   const statusLabel=isDone?(mode==='demo'?'已试走':l.back?'已返回':'已找到'):isActive?(step==='hide'?'已到达 · 找尾巴':l.back?'正在返程':'正在追踪'):isCurrent?(l.back?'下一段 · 返程':'下一站'):(l.back?'返程':'待出发');
   const distPart=!l.allowance&&Number.isFinite(l.meters)?[km(l.meters),'约 '+l.minutes+' 分钟']:['预估 '+l.minutes+' 分钟'];
   const stayPart=l.stay?['停 '+l.stay+' 分钟']:[];
-  const metaText=[statusLabel,...distPart,...stayPart].join(' · ');
+  const metaText=[statusLabel,...distPart,...stayPart].map(part=>'<span>'+html(part)+'</span>').join(' · ');
   const nodeHTML=isDone
    ?`<span class="stop-node done-node" aria-hidden="true">${icon('ok')}</span>`
    :isCurrent
     ?`<span class="stop-node cur-node" aria-hidden="true">${l.back?icon('home'):'?'}</span>`
     :`<span class="stop-node${l.back?' ret-node':''}" aria-hidden="true">${l.back?icon('home'):''}</span>`;
   const hatBadge=!l.back&&l.to?.hat&&l.to.hat!=='none'&&M.HAT_META[l.to.hat]?`<span class="stop-hat" aria-hidden="true">${M.renderHatBadgeSVG(l.to.hat,'stop-hat-svg')}</span>`:'';
-  return `<div class="stop${cls}">${nodeHTML}<div class="stop-body"><strong>${html(l.to.name)}</strong><small>${html(metaText)}</small></div>${hatBadge}</div>`;
+  return `<div class="stop${cls}">${nodeHTML}<div class="stop-body"><strong>${html(l.to.name)}</strong><small>${metaText}</small></div>${hatBadge}</div>`;
  }).join('');
  const planned=hasRem?trip.queue:legs;
  const covered=a.want.filter(t=>planned.some(l=>!l.back&&l.to.tags.includes(t))).map(t=>T.tags[t]).filter(Boolean);
@@ -1015,7 +891,7 @@ function routeInfo(detailsOpen=false,silentRefresh=false){
    <p class="ticket-split">${html(heroSplit)}</p>
    <div class="ticket-foot">${marginBadge}</div>
   </div>
-  <div class="ticket-art" aria-hidden="true">${ticketMonkeeSVG(ticketHat)}</div>
+  ${ticketScene()}
  </section>
  <div class="stops" aria-label="站点进度">
   <div class="stop stop-origin"><span class="stop-node origin-node" aria-hidden="true"></span><div class="stop-body"><strong>${html(trip.origin.name)}</strong><small>从这里出发</small></div></div>
@@ -1031,6 +907,7 @@ function routeInfo(detailsOpen=false,silentRefresh=false){
   </dl>
  </details>
  <div class="route-foot">${footerCTA}</div>`,{keepFocus:silentRefresh});
+ if(ticketHat)M.applyCustomHat(box.querySelector(".ticket-art monkee-character"),ticketHat);
 }
 function options(){
  const styleLabel=step==='chase'?MonkeeMaps.styleAction():'';
@@ -1184,10 +1061,14 @@ document.addEventListener('click',e=>{
  case 'close':dismiss();break;
  case 'how':help();break;
  case 'profile':profilePanel(true);break;
- case 'prefVibe':if(P.VIBES.includes(arg)){draftProfile.vibe=arg;syncPrefUI('prefVibe','prefPace',draftProfile)}break;
- case 'prefPace':if(P.PACES.includes(arg)){draftProfile.pace=arg;syncPrefUI('prefVibe','prefPace',draftProfile)}break;
- case 'launchVibe':if(launchDraft&&P.VIBES.includes(arg)&&arg!=='any'){launchDraft.vibe=launchDraft.vibe===arg?'any':arg;syncPrefUI('launchVibe','launchPace',launchDraft)}break;
- case 'launchPace':if(launchDraft&&P.PACES.includes(arg)&&arg!=='any'){launchDraft.pace=launchDraft.pace===arg?'any':arg;syncPrefUI('launchVibe','launchPace',launchDraft)}break;
+ case 'prefVibe':
+ case 'prefPace':
+  togglePrefChoice(draftProfile,act==='prefVibe'?'vibe':'pace',arg,'prefVibe','prefPace');
+  break;
+ case 'launchVibe':
+ case 'launchPace':
+  togglePrefChoice(launchDraft,act==='launchVibe'?'vibe':'pace',arg,'launchVibe','launchPace');
+  break;
  case 'launchGo':confirmLaunch();break;
  case 'launchSkip':skipLaunch();break;
  case 'saveProfile':saveProfileChoice();break;
